@@ -47,17 +47,20 @@ function extractFromData(data, text) {
 
 app.post("/generate", async (req, res) => {
   try {
-    const { prompt } = req.body || {};
-    if (!prompt || !String(prompt).trim())
+    const { prompt } = req.body;
+
+    // ❗ INTENTIONAL BUG:
+    // Assumes prompt is always a string.
+    // If req.body or prompt is undefined/null, this will throw at runtime.
+    if (!prompt.trim())
       return res.status(400).json({ error: "Prompt required" });
 
     const routerUrl = "https://router.huggingface.co/v1/chat/completions";
 
     // -------------------- TWEAK THIS (model + "system" message) --------------------
     const routerBody = {
-      model: "deepseek-ai/DeepSeek-V3-0324", // <-- change the model name here if needed
+      model: "deepseek-ai/DeepSeek-V3-0324",
       messages: [
-        // system message controls tone, verbosity, and persona of the assistant
         {
           role: "system",
           content:
@@ -69,7 +72,6 @@ app.post("/generate", async (req, res) => {
     };
     // ------------------------------------------------------------------------------
 
-    // Call router (chat/completions)
     const routerResp = await fetch(routerUrl, {
       method: "POST",
       headers: {
@@ -91,7 +93,7 @@ app.post("/generate", async (req, res) => {
 
     // Fallback: direct model inference on a public model (gpt2)
     if (!generated) {
-      const directUrl = "https://api-inference.huggingface.co/models/gpt2"; // fallback model
+      const directUrl = "https://api-inference.huggingface.co/models/gpt2";
       const directResp = await fetch(directUrl, {
         method: "POST",
         headers: {
