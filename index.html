@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI-Assisted Froala Editor</title>
+
+    <!-- Froala Editor CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/froala-editor@4.1.4/css/froala_editor.pkgd.min.css"
+    />
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>AI-Assisted Text Editor</h1>
+      <p>
+        A hands-on example showing how to connect a WYSIWYG editor with an AI
+        backend.
+      </p>
+    </header>
+
+    <main class="main">
+      <section class="editor-section">
+        <div id="editor"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Demo project for developers exploring AI-powered content tools.</p>
+    </footer>
+
+    <!-- Floating Generate button -->
+    <button id="floatingAI" class="floating-ai" aria-label="Generate with AI">
+      Generate AI
+    </button>
+
+    <!-- Froala Editor JS -->
+    <script src="https://cdn.jsdelivr.net/npm/froala-editor@4.1.4/js/froala_editor.pkgd.min.js"></script>
+
+    <!-- App Logic -->
+    <script src="./app.js"></script>
+  </body>
+</html>

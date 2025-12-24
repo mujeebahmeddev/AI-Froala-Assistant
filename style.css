@@ -1,0 +1,116 @@
+/* ===== Global Reset ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== Layout ===== */
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(120deg, #e0f2fe, #f0f9ff, #ffffff);
+  color: #1e293b;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Header ===== */
+.header {
+  text-align: center;
+  padding: 60px 20px 40px;
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  color: white;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+.header h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.header p {
+  font-size: 1.1rem;
+  opacity: 0.95;
+}
+
+/* ===== Main Section ===== */
+.main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 50px 20px;
+}
+.editor-section {
+  background: #ffffff;
+  width: 900px;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+}
+
+/* ===== Froala Styling ===== */
+#editor {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+.fr-toolbar {
+  border-radius: 8px 8px 0 0 !important;
+}
+.fr-wrapper {
+  border-radius: 0 0 8px 8px !important;
+  min-height: 300px;
+}
+button.fr-command.fr-btn[data-cmd="ai"]::after {
+  content: " ✨";
+}
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center;
+  padding: 25px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 0.9rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* ===== Floating AI Button ===== */
+.floating-ai {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  background: linear-gradient(180deg, #2563eb, #094bd1);
+  color: #fff;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(9, 75, 209, 0.18);
+  cursor: pointer;
+  z-index: 9999;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+.floating-ai:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(9, 75, 209, 0.22);
+}
+.floating-ai:active {
+  transform: translateY(-1px);
+}
+
+/* small screens */
+@media (max-width: 920px) {
+  .editor-section {
+    width: 100%;
+    padding: 20px;
+    border-radius: 12px;
+  }
+  .floating-ai {
+    right: 14px;
+    bottom: 14px;
+    padding: 10px 12px;
+  }
+}
